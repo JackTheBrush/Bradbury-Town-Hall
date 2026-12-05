@@ -1,0 +1,124 @@
+{
+  "2026-12-05": {
+    "date": "2026-12-05",
+    "generatedAt": "2026-12-05T12:31:08.830Z",
+    "headlines": [
+      {
+        "id": "2026-12-05-1",
+        "category": "UK Politics",
+        "title": "Number of places for each country under UK-EU youth travel scheme revealed",
+        "summary": "The scheme will allow 100,000 young Britons to work, study or travel in the EU for up to three years, and vice versa.",
+        "outlet": "BBC News",
+        "publishedDate": "2026-12-04",
+        "relevanceNote": "According to the headline, the country-by-country allocation for a UK-EU youth travel scheme has been disclosed. Conservative and free-market commentators often evaluate such mobility agreements in terms of national border sovereignty and domestic labor market competition, while supporters and industry groups frequently argue that youth exchange programs help address workforce shortages and support economic growth.",
+        "sources": [
+          {
+            "title": "BBC News",
+            "uri": "https://www.bbc.co.uk/news/articles/cmkgdn8j4p2yo?at_medium=RSS&at_campaign=rss"
+          }
+        ]
+      },
+      {
+        "id": "2026-12-05-2",
+        "category": "UK Politics",
+        "title": "Russia's claims of Burnham-Macron call 'a new low', say UK and France",
+        "summary": "The two governments condemn Moscow's claims of a leaked call between their leaders and the summoning of their ambassadors.",
+        "outlet": "BBC News",
+        "publishedDate": "2026-12-04",
+        "relevanceNote": "As reported in the headline, UK and French officials jointly characterized Russian claims of a Burnham-Macron call as a new low. Conservative security analysts often emphasize strong national defense and vigilance against foreign disinformation campaigns, while broader diplomatic observers also stress international coalition-building and public transparency to counter state-backed narratives.",
+        "sources": [
+          {
+            "title": "BBC News",
+            "uri": "https://www.bbc.co.uk/news/articles/ck987p066nllo?at_medium=RSS&at_campaign=rss"
+          }
+        ]
+      },
+      {
+        "id": "2026-12-05-3",
+        "category": "Markets & Economy",
+        "title": "Nvidia shares tumble and US markets slide on ongoing AI concerns",
+        "summary": "Several key issues in the tech and AI were weighing on investors, driving down key AI shares and broader US markets.",
+        "outlet": "BBC News",
+        "publishedDate": "2026-12-04",
+        "relevanceNote": "According to the headline, Nvidia shares fell and US markets declined amid ongoing concerns over artificial intelligence. Free-market economists typically view market volatility as natural price discovery driven by private investors reassessing risk without government intervention, whereas other analysts and policymakers sometimes advocate for regulatory oversight to manage tech concentration and systemic market risks.",
+        "sources": [
+          {
+            "title": "BBC News",
+            "uri": "https://www.bbc.co.uk/news/articles/cqgm340l8x41o?at_medium=RSS&at_campaign=rss"
+          }
+        ]
+      },
+      {
+        "id": "2026-12-05-4",
+        "category": "Markets & Economy",
+        "title": "Trump defends Jensen Huang day after Nvidia CEO's grilling in Congress",
+        "summary": "The US president called chips \"the most powerful weapon in the world\" and said Huang must be protected.",
+        "outlet": "BBC News",
+        "publishedDate": "2026-12-05",
+        "relevanceNote": "The headline notes that Donald Trump defended Nvidia CEO Jensen Huang a day after Huang faced questioning in Congress. Pro-market voices frequently argue that heavy-handed congressional scrutiny and regulation can stifle American innovation and competitiveness, while lawmakers supporting rigorous hearings maintain that legislative oversight is vital for safeguarding national security and fair competition.",
+        "sources": [
+          {
+            "title": "BBC News",
+            "uri": "https://www.bbc.co.uk/news/articles/cm4gn0k3yl1do?at_medium=RSS&at_campaign=rss"
+          }
+        ]
+      },
+      {
+        "id": "2026-12-05-5",
+        "category": "International",
+        "title": "Pilot rescued after US fighter jet downed in Strait of Hormuz",
+        "summary": "Donald Trump says the pilot \"is in great shape\" and \"nobody knows exactly what happened to the plane\".",
+        "outlet": "BBC News",
+        "publishedDate": "2026-12-05",
+        "relevanceNote": "As the headline states, a pilot was rescued after a US fighter jet was downed in the Strait of Hormuz. Conservative defense commentators often argue that robust military deterrence is necessary to protect critical maritime trade routes and global energy markets, while other foreign policy experts caution that diplomatic de-escalation is crucial to prevent a broader conflict and economic disruption.",
+        "sources": [
+          {
+            "title": "BBC News",
+            "uri": "https://www.bbc.co.uk/news/articles/ck868y92xjy6o?at_medium=RSS&at_campaign=rss"
+          }
+        ]
+      },
+      {
+        "id": "2026-12-05-6",
+        "category": "International",
+        "title": "Five killed and foreign hostages seized in militant attack on Pakistan mine",
+        "summary": "Australians and South Africans are reportedly among the hostages at the Reko Diq mining project in Balochistan.",
+        "outlet": "BBC News",
+        "publishedDate": "2026-12-05",
+        "relevanceNote": "According to the headline, five people were killed and foreign hostages were taken during a militant attack on a mine in Pakistan. Free-market and security analysts frequently point out that political instability and violence deter foreign direct investment and disrupt global commodity supply chains, while diplomatic and human rights observers emphasize local governance reforms, civilian protection, and international cooperation.",
+        "sources": [
+          {
+            "title": "BBC News",
+            "uri": "https://www.bbc.co.uk/news/articles/cm782xw1dw56o?at_medium=RSS&at_campaign=rss"
+          }
+        ]
+      }
+    ],
+    "groundingSources": [
+      {
+        "title": "Number of places for each country under UK-EU youth travel scheme revealed",
+        "uri": "https://www.bbc.co.uk/news/articles/cmkgdn8j4p2yo?at_medium=RSS&at_campaign=rss"
+      },
+      {
+        "title": "Russia's claims of Burnham-Macron call 'a new low', say UK and France",
+        "uri": "https://www.bbc.co.uk/news/articles/ck987p066nllo?at_medium=RSS&at_campaign=rss"
+      },
+      {
+        "title": "Nvidia shares tumble and US markets slide on ongoing AI concerns",
+        "uri": "https://www.bbc.co.uk/news/articles/cqgm340l8x41o?at_medium=RSS&at_campaign=rss"
+      },
+      {
+        "title": "Trump defends Jensen Huang day after Nvidia CEO's grilling in Congress",
+        "uri": "https://www.bbc.co.uk/news/articles/cm4gn0k3yl1do?at_medium=RSS&at_campaign=rss"
+      },
+      {
+        "title": "Pilot rescued after US fighter jet downed in Strait of Hormuz",
+        "uri": "https://www.bbc.co.uk/news/articles/ck868y92xjy6o?at_medium=RSS&at_campaign=rss"
+      },
+      {
+        "title": "Five killed and foreign hostages seized in militant attack on Pakistan mine",
+        "uri": "https://www.bbc.co.uk/news/articles/cm782xw1dw56o?at_medium=RSS&at_campaign=rss"
+      }
+    ]
+  }
+}

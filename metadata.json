@@ -1,0 +1,6 @@
+{
+  "name": "Bradbury Town Hall",
+  "description": "Official hub for @jack.bradbury8 featuring UK conservative commentary, daily major headlines, Discord debate signups, live alerts, and Jack's Route to The Right Wing 2D game.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,284 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isCreator() {
+      return isSignedIn() &&
+        request.auth.token.email == 'jb0127854@gmail.com' &&
+        request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidHttpUrl(url) {
+      return url is string &&
+        url.size() >= 10 &&
+        url.size() <= 500 &&
+        url.matches('^https?://.*');
+    }
+
+    function isValidAlert(data) {
+      return data.keys().hasAll([
+          'kind',
+          'title',
+          'message',
+          'isLive',
+          'actionLabel',
+          'actionUrl',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'kind',
+          'title',
+          'message',
+          'scheduledTime',
+          'isLive',
+          'actionLabel',
+          'actionUrl',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.kind in ['video', 'debate'] &&
+        data.title is string && data.title.size() >= 4 && data.title.size() <= 160 &&
+        data.message is string && data.message.size() >= 6 && data.message.size() <= 600 &&
+        (!('scheduledTime' in data) || (data.scheduledTime is string && data.scheduledTime.size() <= 80)) &&
+        data.isLive is bool &&
+        data.actionLabel is string && data.actionLabel.size() >= 2 && data.actionLabel.size() <= 40 &&
+        isValidHttpUrl(data.actionUrl) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidDebate(data) {
+      return data.keys().hasAll([
+          'topic',
+          'schedule',
+          'status',
+          'summary',
+          'order',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'topic',
+          'schedule',
+          'status',
+          'summary',
+          'order',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.topic is string && data.topic.size() >= 4 && data.topic.size() <= 180 &&
+        data.schedule is string && data.schedule.size() >= 4 && data.schedule.size() <= 100 &&
+        data.status in ['LIVE STAGE SCHEDULED', 'OPEN SIGNUP'] &&
+        data.summary is string && data.summary.size() >= 10 && data.summary.size() <= 500 &&
+        data.order is number && data.order >= 0 && data.order <= 1000 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidNewsPin(data) {
+      return data.keys().hasAll([
+          'category',
+          'title',
+          'summary',
+          'relevanceNote',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'category',
+          'title',
+          'summary',
+          'sourceUrl',
+          'relevanceNote',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.category in ['UK Politics', 'Markets & Economy', 'International'] &&
+        data.title is string && data.title.size() >= 4 && data.title.size() <= 180 &&
+        data.summary is string && data.summary.size() >= 8 && data.summary.size() <= 600 &&
+        (!('sourceUrl' in data) || isValidHttpUrl(data.sourceUrl)) &&
+        data.relevanceNote is string && data.relevanceNote.size() >= 6 && data.relevanceNote.size() <= 400 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidTimelineEntry(entry) {
+      return entry is map &&
+        entry.keys().hasAll(['year', 'party', 'detail']) &&
+        entry.keys().hasOnly(['year', 'party', 'detail']) &&
+        entry.year is string && entry.year.size() >= 2 && entry.year.size() <= 20 &&
+        entry.party is string && entry.party.size() >= 2 && entry.party.size() <= 80 &&
+        entry.detail is string && entry.detail.size() >= 4 && entry.detail.size() <= 350;
+    }
+
+    function isValidCommentatorEntry(entry) {
+      return entry is map &&
+        entry.keys().hasAll(['region', 'names', 'focus']) &&
+        entry.keys().hasOnly(['region', 'names', 'focus']) &&
+        entry.region is string && entry.region.size() >= 2 && entry.region.size() <= 60 &&
+        entry.names is string && entry.names.size() >= 2 && entry.names.size() <= 140 &&
+        entry.focus is string && entry.focus.size() >= 4 && entry.focus.size() <= 350;
+    }
+
+    function isValidSiteConfig(data) {
+      return data.keys().hasAll([
+          'creatorName',
+          'handle',
+          'stanceLine',
+          'bioSummary',
+          'tiktokUrl',
+          'debateFormUrl',
+          'discordUrl',
+          'timeline',
+          'commentators',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'creatorName',
+          'handle',
+          'stanceLine',
+          'bioSummary',
+          'tiktokUrl',
+          'debateFormUrl',
+          'discordUrl',
+          'timeline',
+          'commentators',
+          'updatedAt'
+        ]) &&
+        data.creatorName is string && data.creatorName.size() >= 2 && data.creatorName.size() <= 80 &&
+        data.handle is string && data.handle.size() >= 2 && data.handle.size() <= 60 &&
+        data.stanceLine is string && data.stanceLine.size() >= 4 && data.stanceLine.size() <= 160 &&
+        data.bioSummary is string && data.bioSummary.size() >= 10 && data.bioSummary.size() <= 800 &&
+        isValidHttpUrl(data.tiktokUrl) &&
+        isValidHttpUrl(data.debateFormUrl) &&
+        isValidHttpUrl(data.discordUrl) &&
+        data.timeline is list && data.timeline.size() >= 1 && data.timeline.size() <= 12 &&
+        isValidTimelineEntry(data.timeline[0]) &&
+        data.commentators is list && data.commentators.size() >= 1 && data.commentators.size() <= 12 &&
+        isValidCommentatorEntry(data.commentators[0]) &&
+        data.updatedAt is timestamp;
+    }
+
+    match /alerts/{alertId} {
+      allow get: if isValidId(alertId);
+      allow list: if true;
+      allow create: if isCreator() &&
+        isValidId(alertId) &&
+        isValidAlert(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isCreator() &&
+        isValidId(alertId) &&
+        isValidAlert(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'kind',
+          'title',
+          'message',
+          'scheduledTime',
+          'isLive',
+          'actionLabel',
+          'actionUrl',
+          'updatedAt'
+        ]);
+      allow delete: if isCreator() && isValidId(alertId);
+    }
+
+    match /debates/{debateId} {
+      allow get: if isValidId(debateId);
+      allow list: if true;
+      allow create: if isCreator() &&
+        isValidId(debateId) &&
+        isValidDebate(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isCreator() &&
+        isValidId(debateId) &&
+        isValidDebate(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'topic',
+          'schedule',
+          'status',
+          'summary',
+          'order',
+          'updatedAt'
+        ]);
+      allow delete: if isCreator() && isValidId(debateId);
+    }
+
+    match /newsPins/{pinId} {
+      allow get: if isValidId(pinId);
+      allow list: if true;
+      allow create: if isCreator() &&
+        isValidId(pinId) &&
+        isValidNewsPin(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isCreator() &&
+        isValidId(pinId) &&
+        isValidNewsPin(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'category',
+          'title',
+          'summary',
+          'sourceUrl',
+          'relevanceNote',
+          'updatedAt'
+        ]);
+      allow delete: if isCreator() && isValidId(pinId);
+    }
+
+    match /siteConfig/{configId} {
+      allow get: if isValidId(configId);
+      allow list: if false;
+      allow create: if isCreator() &&
+        configId == 'main' &&
+        isValidSiteConfig(incoming()) &&
+        incoming().updatedAt == request.time;
+      allow update: if isCreator() &&
+        configId == 'main' &&
+        isValidSiteConfig(incoming()) &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'creatorName',
+          'handle',
+          'stanceLine',
+          'bioSummary',
+          'tiktokUrl',
+          'debateFormUrl',
+          'discordUrl',
+          'timeline',
+          'commentators',
+          'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+  }
+}
